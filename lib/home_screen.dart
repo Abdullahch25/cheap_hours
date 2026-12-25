@@ -6,6 +6,7 @@ import 'appliance.dart';
 import 'appliances_screen.dart';
 import 'berlin_time.dart';
 import 'cheapest_window.dart';
+import 'motion.dart';
 import 'price_api.dart';
 import 'price_point.dart';
 import 'result_card.dart';
@@ -72,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _openAppliances() async {
     await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+      InstantPageRoute<void>(
         builder: (_) =>
             AppliancesScreen(runMinutes: _runMinutes, storage: _storage),
       ),
@@ -162,7 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
       title: Text(appliance.label),
       subtitle: Text(formatRunTime(_runMinutes[appliance]!)),
       selected: isSelected,
-      trailing: isSelected ? const Icon(Icons.check_outlined) : null,
+      trailing: isSelected ? const DrawnCheckmark() : null,
       onTap: () => setState(() => _selected = appliance),
     );
   }

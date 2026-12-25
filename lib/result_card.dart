@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'motion.dart';
 import 'theme.dart';
 
 /// The answer the user came for, with the start time in large text.
@@ -40,9 +41,9 @@ class ResultCard extends StatelessWidget {
           // Shrinks the time if the user has set a very large font size.
           FittedBox(
             fit: BoxFit.scaleDown,
-            child: Text(time, style: timeStyle),
+            child: RollingText(time, style: timeStyle),
           ),
-          Text(details, style: smallStyle),
+          RollingText(details, style: smallStyle),
         ],
       ),
     );

@@ -11,6 +11,8 @@ const cornerRadius = 16.0;
 const iconSize = 24.0;
 const resultCardHeight = 192.0;
 
+const motionTime = Duration(milliseconds: 250);
+
 /// About the width of a large iPhone.
 const maxScreenWidth = 430.0;
 
