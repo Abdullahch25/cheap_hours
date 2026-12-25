@@ -10,12 +10,14 @@ class ResultCard extends StatelessWidget {
     required this.label,
     required this.time,
     this.price,
+    this.comparison,
     required this.details,
   });
 
   final String label;
   final String time;
   final String? price;
+  final String? comparison;
   final String details;
 
   @override
@@ -45,7 +47,15 @@ class ResultCard extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: RollingText(time, style: timeStyle),
           ),
-          if (price != null) RollingText(price!, style: smallStyle),
+          // If both parts do not fit on one line, the second one moves down.
+          Wrap(
+            spacing: Spacing.small / 2,
+            children: [
+              if (price != null) RollingText(price!, style: smallStyle),
+              if (comparison != null)
+                RollingText(comparison!, style: smallStyle),
+            ],
+          ),
           RollingText(details, style: smallStyle),
         ],
       ),

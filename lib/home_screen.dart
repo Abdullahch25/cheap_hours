@@ -239,9 +239,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ? 'Start at'
           : 'Start tomorrow at',
       time: formatBerlinTime(best.start),
-      price: startNow == null
-          ? bestPrice
-          : '$bestPrice instead of ${formatPrice(startNow.averagePrice)} now',
+      price: bestPrice,
+      comparison: startNow == null
+          ? null
+          : 'instead of ${formatPrice(startNow.averagePrice)} now',
       details: startNow == null
           ? 'This is the cheapest time'
           : _savingText(startNow.averagePrice, best.averagePrice),

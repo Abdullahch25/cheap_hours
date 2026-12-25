@@ -10,5 +10,8 @@ class PricePoint {
 String formatPrice(double centsPerKwh) {
   final text = centsPerKwh.toStringAsFixed(1);
   // A price like -0.04 would be shown as "-0.0".
-  return '${text == '-0.0' ? '0.0' : text} ct/kWh';
+  final number = text == '-0.0' ? '0.0' : text;
+  // \u00A0 is a space and \u2060 an invisible character. Both forbid a line
+  // break, so the price always stays in one piece.
+  return '$number\u00A0ct/\u2060kWh';
 }
