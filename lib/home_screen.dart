@@ -198,9 +198,27 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildResult(List<PricePoint> upcoming, DateTime now) {
-    final runMinutes = _runMinutes[_selected]!;
+  /// The best window for this appliance, and the one that starts right now.
+  ({PriceWindow? best, PriceWindow? startNow}) _findWindows(
+    Appliance appliance,
+    List<PricePoint> upcoming,
+    DateTime now,
+  ) {
+    final runMinutes = _runMinutes[appliance]!;
     final best = findCheapestWindow(upcoming, runMinutes);
+
+    // With only enough prices for one run, the only window is "start now".
+    final first = findCheapestWindow(
+      upcoming.take(stepsNeeded(runMinutes)).toList(),
+      runMinutes,
+    );
+    final canStartNow = first != null && !first.start.isAfter(now);
+
+    return (best: best, startNow: canStartNow ? first : null);
+  }
+
+  Widget _buildResult(List<PricePoint> upcoming, DateTime now) {
+    final (:best, :startNow) = _findWindows(_selected, upcoming, now);
     if (best == null) {
       return const ResultCard(
         label: 'No start time yet',
@@ -208,40 +226,38 @@ class _HomeScreenState extends State<HomeScreen> {
         details: 'There are not enough prices',
       );
     }
+
+    final bestPrice = formatPrice(best.averagePrice);
     if (!best.start.isAfter(now)) {
-      return const ResultCard(
+      return ResultCard(
         label: 'Start',
         time: 'Now',
+        price: bestPrice,
         details: 'This is the cheapest time',
       );
     }
-
-    // With only enough prices for one run, the only window is "start now".
-    final startNow = findCheapestWindow(
-      upcoming.take(stepsNeeded(runMinutes)).toList(),
-      runMinutes,
-    );
-    final canStartNow = startNow != null && !startNow.start.isAfter(now);
 
     return ResultCard(
       label: isSameBerlinDay(best.start, now)
           ? 'Start at'
           : 'Start tomorrow at',
       time: formatBerlinTime(best.start),
-      details: canStartNow
-          ? _savingText(startNow.averagePrice, best.averagePrice)
-          : 'This is the cheapest time',
+      price: startNow == null
+          ? bestPrice
+          : '$bestPrice instead of ${formatPrice(startNow.averagePrice)} now',
+      details: startNow == null
+          ? 'This is the cheapest time'
+          : _savingText(startNow.averagePrice, best.averagePrice),
     );
   }
 
   String _savingText(double nowPrice, double bestPrice) {
     // A percentage makes no sense when a price is zero or negative.
     if (nowPrice <= 0 || bestPrice < 0) {
-      final cents = (nowPrice - bestPrice).toStringAsFixed(1);
-      return 'About $cents ct/kWh cheaper than now';
+      return 'About ${formatPrice(nowPrice - bestPrice)} cheaper';
     }
     final percent = ((nowPrice - bestPrice) / nowPrice * 100).round();
-    if (percent < 1) return 'Only slightly cheaper than now';
-    return 'About $percent% cheaper than now';
+    if (percent < 1) return 'Only slightly cheaper';
+    return 'About $percent% cheaper';
   }
 }

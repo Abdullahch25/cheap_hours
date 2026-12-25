@@ -9,11 +9,13 @@ class ResultCard extends StatelessWidget {
     super.key,
     required this.label,
     required this.time,
+    this.price,
     required this.details,
   });
 
   final String label;
   final String time;
+  final String? price;
   final String details;
 
   @override
@@ -43,6 +45,7 @@ class ResultCard extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: RollingText(time, style: timeStyle),
           ),
+          if (price != null) RollingText(price!, style: smallStyle),
           RollingText(details, style: smallStyle),
         ],
       ),
