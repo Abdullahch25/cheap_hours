@@ -51,10 +51,12 @@ class _HomeScreenState extends State<HomeScreen> {
     });
     try {
       final runMinutes = await _storage.load();
+      if (!mounted) return;
+      setState(() => _runMinutes = runMinutes);
+
       final prices = await _api.loadPrices();
       if (!mounted) return;
       setState(() {
-        _runMinutes = runMinutes;
         _prices = prices;
         _isLoading = false;
       });
@@ -104,9 +106,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildBody() {
-    if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
-    }
     if (_hasError) {
       return _buildError();
     }
@@ -121,11 +120,15 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: const EdgeInsets.all(Spacing.medium),
       children: [
-        _buildResult(upcoming, now),
+        if (_isLoading)
+          const ResultPlaceholder()
+        else
+          _buildResult(upcoming, now),
         const SizedBox(height: Spacing.medium),
-        for (final appliance in Appliance.values) _buildApplianceRow(appliance),
+        // Empty until the saved run times are loaded.
+        for (final appliance in _runMinutes.keys) _buildApplianceRow(appliance),
         const SizedBox(height: Spacing.medium),
-        _buildCurrentPrice(upcoming, now),
+        if (!_isLoading) _buildCurrentPrice(upcoming, now),
         const SizedBox(height: Spacing.medium),
         _buildNote(),
       ],
@@ -140,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              'Could not load the prices. Check your connection and try again.',
+              'The prices could not be loaded.',
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: Spacing.medium),

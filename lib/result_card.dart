@@ -48,3 +48,22 @@ class ResultCard extends StatelessWidget {
     );
   }
 }
+
+/// Has the size and shape of the result card while the prices load.
+class ResultPlaceholder extends StatelessWidget {
+  const ResultPlaceholder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: 'Loading prices',
+      child: Container(
+        height: resultCardHeight,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(cornerRadius),
+        ),
+      ),
+    );
+  }
+}
