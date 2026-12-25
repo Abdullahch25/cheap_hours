@@ -127,7 +127,8 @@ class _HomeScreenState extends State<HomeScreen> {
         _buildCurrentPrice(upcoming, now),
         const SizedBox(height: 16),
         const Text(
-          'Wholesale price without taxes and fees. Times are Berlin time.\n'
+          'Wholesale price for Germany, without taxes and grid fees.\n'
+          'Times are Berlin time.\n'
           '${PriceApi.attribution}',
           textAlign: TextAlign.center,
         ),
