@@ -7,6 +7,11 @@ import 'price_point.dart';
 /// Loads prices from aWATTar. This is the only class that knows the source.
 /// Another source only has to provide the same [attribution] and [loadPrices].
 class PriceApi {
+  /// Tests can pass in a fake client, so they need no internet.
+  PriceApi({http.Client? client}) : _client = client ?? http.Client();
+
+  final http.Client _client;
+
   static const attribution = 'Data: aWATTar (EPEX Spot, hourly prices)';
 
   Future<List<PricePoint>> loadPrices() async {
@@ -20,7 +25,9 @@ class PriceApi {
       'end': '${end.millisecondsSinceEpoch}',
     });
 
-    final response = await http.get(url).timeout(const Duration(seconds: 10));
+    final response = await _client
+        .get(url)
+        .timeout(const Duration(seconds: 10));
     if (response.statusCode != 200) {
       throw Exception('The price server answered ${response.statusCode}');
     }
