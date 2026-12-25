@@ -12,8 +12,8 @@ With a dynamic electricity tariff in Germany, the price changes during the day. 
 
 ## What it does
 
-- Shows the best start time for a washing machine, dishwasher or dryer, and how much cheaper it is than starting now.
-- Shows the current wholesale price.
+- Shows the best start time and the average price for a washing machine, dishwasher and dryer.
+- Compares that price with the price of starting now.
 - Lets you change the run time of each appliance and saves it on your device.
 
 It needs no login and has no backend.
@@ -28,7 +28,7 @@ The code is in [`lib/cheapest_window.dart`](lib/cheapest_window.dart).
 4. The lowest average wins. If two are equal, the earlier start wins.
 5. Runs with a missing price are skipped. If there are too few prices, the app says so.
 
-"Cheaper than now" compares the average price of a run at the best time with the average price of the same run started now.
+Both prices on the result card are averages over the whole run: one for the best time, one for starting now. The percentage compares these two.
 
 ## Run it yourself
 
@@ -51,7 +51,7 @@ Prices come from the free [aWATTar API](https://www.awattar.at/services/api) (EP
 
 ## Known limits
 
-- These are wholesale prices without taxes and grid fees. The saving on a real bill is a smaller percentage.
+- These are wholesale prices without taxes and grid fees. They can be negative. The saving on a real bill is a smaller percentage.
 - aWATTar provides hourly prices, so the four 15-minute steps in an hour all have the same price.
 - Tomorrow's prices are published in the early afternoon. Before that, the app only knows today's prices.
 - The app assumes that an appliance uses the same power during the whole run. A real washing machine uses most of its electricity while heating the water.
