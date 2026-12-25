@@ -10,6 +10,7 @@ class ApplianceRow extends StatelessWidget {
     super.key,
     required this.appliance,
     required this.runMinutes,
+    required this.day,
     required this.time,
     required this.price,
     required this.isSelected,
@@ -18,6 +19,7 @@ class ApplianceRow extends StatelessWidget {
 
   final Appliance appliance;
   final int runMinutes;
+  final String? day;
   final String? time;
   final String? price;
   final bool isSelected;
@@ -87,6 +89,7 @@ class ApplianceRow extends StatelessWidget {
           ? CrossAxisAlignment.start
           : CrossAxisAlignment.end,
       children: [
+        if (day != null) Text(day!, style: smallStyle),
         if (time != null)
           Text(time!, style: textTheme.titleMedium!.copyWith(color: mainColor)),
         if (price != null) Text(price!, style: smallStyle),

@@ -172,6 +172,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return ApplianceRow(
       appliance: appliance,
       runMinutes: _runMinutes[appliance]!,
+      day: best == null || isSameBerlinDay(best.start, now) ? null : 'Tomorrow',
       time: time,
       price: best == null ? null : formatPrice(best.averagePrice),
       isSelected: appliance == _selected,
