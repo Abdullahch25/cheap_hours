@@ -61,9 +61,19 @@ const _textTheme = TextTheme(
     fontWeight: FontWeight.w600,
     fontFeatures: _tabular,
   ),
-  bodyLarge: TextStyle(fontSize: 17, height: 1.4, fontFeatures: _tabular),
-  bodyMedium: TextStyle(fontSize: 15, height: 1.4, fontFeatures: _tabular),
-  bodySmall: TextStyle(fontSize: 13, height: 1.4),
+  bodyLarge: TextStyle(
+    fontSize: 17,
+    height: 1.4,
+    letterSpacing: 0,
+    fontFeatures: _tabular,
+  ),
+  bodyMedium: TextStyle(
+    fontSize: 15,
+    height: 1.4,
+    letterSpacing: 0,
+    fontFeatures: _tabular,
+  ),
+  bodySmall: TextStyle(fontSize: 13, height: 1.4, letterSpacing: 0),
 );
 
 final lightTheme = _buildTheme(_lightColors);
@@ -73,6 +83,8 @@ ThemeData _buildTheme(ColorScheme colors) {
   return ThemeData(
     colorScheme: colors,
     textTheme: _textTheme,
+    // No ripple on tap, so only the two planned animations move.
+    splashFactory: NoSplash.splashFactory,
     appBarTheme: const AppBarTheme(
       centerTitle: false,
       scrolledUnderElevation: 0,
