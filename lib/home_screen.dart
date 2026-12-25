@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import 'appliance.dart';
+import 'appliance_row.dart';
 import 'appliances_screen.dart';
 import 'berlin_time.dart';
 import 'cheapest_window.dart';
@@ -127,9 +128,8 @@ class _HomeScreenState extends State<HomeScreen> {
           _buildResult(upcoming, now),
         const SizedBox(height: Spacing.medium),
         // Empty until the saved run times are loaded.
-        for (final appliance in _runMinutes.keys) _buildApplianceRow(appliance),
-        const SizedBox(height: Spacing.medium),
-        if (!_isLoading) _buildCurrentPrice(upcoming, now),
+        for (final appliance in _runMinutes.keys)
+          _buildApplianceRow(appliance, upcoming, now),
         const SizedBox(height: Spacing.medium),
         _buildNote(),
       ],
@@ -155,31 +155,27 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildApplianceRow(Appliance appliance) {
-    final isSelected = appliance == _selected;
+  Widget _buildApplianceRow(
+    Appliance appliance,
+    List<PricePoint> upcoming,
+    DateTime now,
+  ) {
+    final best = _findWindows(appliance, upcoming, now).best;
 
-    return ListTile(
-      leading: Icon(appliance.icon),
-      title: Text(appliance.label),
-      subtitle: Text(formatRunTime(_runMinutes[appliance]!)),
-      selected: isSelected,
-      trailing: isSelected ? const DrawnCheckmark() : null,
+    String? time;
+    if (best != null) {
+      time = best.start.isAfter(now) ? formatBerlinTime(best.start) : 'Now';
+    } else if (!_isLoading) {
+      time = '–';
+    }
+
+    return ApplianceRow(
+      appliance: appliance,
+      runMinutes: _runMinutes[appliance]!,
+      time: time,
+      price: best == null ? null : formatPrice(best.averagePrice),
+      isSelected: appliance == _selected,
       onTap: () => setState(() => _selected = appliance),
-    );
-  }
-
-  Widget _buildCurrentPrice(List<PricePoint> upcoming, DateTime now) {
-    final hasCurrentPrice =
-        upcoming.isNotEmpty && !upcoming.first.start.isAfter(now);
-
-    return ListTile(
-      title: const Text('Current price'),
-      trailing: Text(
-        hasCurrentPrice
-            ? '${upcoming.first.centsPerKwh.toStringAsFixed(1)} ct/kWh'
-            : 'Not available',
-        style: Theme.of(context).textTheme.titleLarge,
-      ),
     );
   }
 

@@ -13,6 +13,9 @@ const resultCardHeight = 200.0;
 
 const motionTime = Duration(milliseconds: 250);
 
+/// On narrower screens, or with larger text, the price moves under the name.
+const narrowScreenWidth = 300.0;
+
 /// About the width of a large iPhone.
 const maxScreenWidth = 430.0;
 
@@ -58,6 +61,13 @@ const _textTheme = TextTheme(
   ),
   titleLarge: TextStyle(
     fontSize: 22,
+    fontWeight: FontWeight.w600,
+    fontFeatures: _tabular,
+  ),
+  titleMedium: TextStyle(
+    fontSize: 17,
+    height: 1.4,
+    letterSpacing: 0,
     fontWeight: FontWeight.w600,
     fontFeatures: _tabular,
   ),

@@ -69,7 +69,11 @@ class DrawnCheckmark extends StatelessWidget {
             ),
           ),
         ),
-        child: const Icon(Icons.check_outlined, size: iconSize),
+        child: Icon(
+          Icons.check_outlined,
+          size: iconSize,
+          color: Theme.of(context).colorScheme.primary,
+        ),
       ),
     );
   }
