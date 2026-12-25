@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 enum Appliance {
-  washingMachine('Washing machine', Icons.local_laundry_service, 120),
-  dishwasher('Dishwasher', Icons.flatware, 180),
-  dryer('Dryer', Icons.air, 90);
+  washingMachine('Washing machine', Icons.local_laundry_service_outlined, 120),
+  dishwasher('Dishwasher', Icons.flatware_outlined, 180),
+  dryer('Dryer', Icons.air_outlined, 90);
 
   const Appliance(this.label, this.icon, this.defaultRunMinutes);
 

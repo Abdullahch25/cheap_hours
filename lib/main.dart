@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'home_screen.dart';
+import 'theme.dart';
 
 void main() {
   runApp(const CheapHoursApp());
@@ -14,13 +15,15 @@ class CheapHoursApp extends StatelessWidget {
     return MaterialApp(
       title: 'Cheap Hours',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.green),
+      // Flutter picks one of these from the system setting.
+      theme: lightTheme,
+      darkTheme: darkTheme,
       // Keeps every screen as wide as an iPhone in a desktop browser.
       builder: (context, screen) => ColoredBox(
-        color: Colors.green.shade50,
+        color: Theme.of(context).colorScheme.surface,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 430),
+            constraints: const BoxConstraints(maxWidth: maxScreenWidth),
             child: screen,
           ),
         ),

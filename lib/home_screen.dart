@@ -86,12 +86,12 @@ class _HomeScreenState extends State<HomeScreen> {
         title: const Text('Cheap Hours'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh_outlined),
             tooltip: 'Reload prices',
             onPressed: _isLoading ? null : _load,
           ),
           IconButton(
-            icon: const Icon(Icons.tune),
+            icon: const Icon(Icons.tune_outlined),
             tooltip: 'Edit appliances',
             onPressed: isReady ? _openAppliances : null,
           ),
@@ -164,7 +164,9 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text(appliance.label),
         subtitle: Text(formatRunTime(_runMinutes[appliance]!)),
         selected: appliance == _selected,
-        trailing: appliance == _selected ? const Icon(Icons.check) : null,
+        trailing: appliance == _selected
+            ? const Icon(Icons.check_outlined)
+            : null,
         onTap: () => setState(() => _selected = appliance),
       ),
     );
