@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Tells you when to start your washing machine on a dynamic electricity tariff.",
+    "description": "Shows the cheapest time to run your household appliances on a dynamic electricity tariff.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
