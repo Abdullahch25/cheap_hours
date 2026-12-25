@@ -1,6 +1,6 @@
 {
-    "name": "cheaphours",
-    "short_name": "cheaphours",
+    "name": "Cheap Hours",
+    "short_name": "Cheap Hours",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
