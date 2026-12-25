@@ -13,7 +13,7 @@ class CheapHoursApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Cheap Hours: when to run your washing machine',
+      title: 'Cheap Hours: the best time to run your appliances',
       debugShowCheckedModeBanner: false,
       // Flutter picks one of these from the system setting.
       theme: lightTheme,
