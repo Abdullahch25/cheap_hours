@@ -17,12 +17,14 @@ DateTime _lastSundayAt1Utc(int year, int month) {
   return lastDay.subtract(Duration(days: lastDay.weekday % 7));
 }
 
-/// Example: "at 13:15", or "tomorrow at 02:00" if it is not today.
-String formatBerlinTime(DateTime utc, {required DateTime now}) {
+/// Example: "13:15".
+String formatBerlinTime(DateTime utc) {
   final time = toBerlinTime(utc);
   final hour = time.hour.toString().padLeft(2, '0');
   final minute = time.minute.toString().padLeft(2, '0');
-
-  final isToday = time.day == toBerlinTime(now).day;
-  return isToday ? 'at $hour:$minute' : 'tomorrow at $hour:$minute';
+  return '$hour:$minute';
 }
+
+/// The prices end tomorrow, so comparing the day of the month is enough.
+bool isSameBerlinDay(DateTime utc, DateTime otherUtc) =>
+    toBerlinTime(utc).day == toBerlinTime(otherUtc).day;

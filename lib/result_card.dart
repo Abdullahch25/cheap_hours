@@ -1,0 +1,50 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'theme.dart';
+
+/// The answer the user came for, with the start time in large text.
+class ResultCard extends StatelessWidget {
+  const ResultCard({
+    super.key,
+    required this.label,
+    required this.time,
+    required this.details,
+  });
+
+  final String label;
+  final String time;
+  final String details;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final smallStyle = textTheme.bodyLarge!.copyWith(color: colors.onPrimary);
+    final timeStyle = textTheme.displayLarge!.copyWith(color: colors.onPrimary);
+
+    return Container(
+      constraints: const BoxConstraints(minHeight: resultCardHeight),
+      padding: const EdgeInsets.symmetric(
+        horizontal: Spacing.medium,
+        vertical: Spacing.large,
+      ),
+      decoration: BoxDecoration(
+        color: colors.primary,
+        borderRadius: BorderRadius.circular(cornerRadius),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: smallStyle),
+          // Shrinks the time if the user has set a very large font size.
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(time, style: timeStyle),
+          ),
+          Text(details, style: smallStyle),
+        ],
+      ),
+    );
+  }
+}

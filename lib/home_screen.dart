@@ -8,7 +8,9 @@ import 'berlin_time.dart';
 import 'cheapest_window.dart';
 import 'price_api.dart';
 import 'price_point.dart';
+import 'result_card.dart';
 import 'run_time_storage.dart';
+import 'theme.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -117,21 +119,15 @@ class _HomeScreenState extends State<HomeScreen> {
     }).toList();
 
     return ListView(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(Spacing.medium),
       children: [
-        _buildRecommendation(upcoming, now),
-        const SizedBox(height: 16),
-        for (final appliance in Appliance.values)
-          _buildApplianceTile(appliance),
-        const SizedBox(height: 16),
+        _buildResult(upcoming, now),
+        const SizedBox(height: Spacing.medium),
+        for (final appliance in Appliance.values) _buildApplianceRow(appliance),
+        const SizedBox(height: Spacing.medium),
         _buildCurrentPrice(upcoming, now),
-        const SizedBox(height: 16),
-        const Text(
-          'Wholesale price for Germany, without taxes and grid fees.\n'
-          'Times are Berlin time.\n'
-          '${PriceApi.attribution}',
-          textAlign: TextAlign.center,
-        ),
+        const SizedBox(height: Spacing.medium),
+        _buildNote(),
       ],
     );
   }
@@ -139,7 +135,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildError() {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(Spacing.large),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -147,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
               'Could not load the prices. Check your connection and try again.',
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: Spacing.medium),
             FilledButton(onPressed: _load, child: const Text('Try again')),
           ],
         ),
@@ -155,20 +151,16 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildApplianceTile(Appliance appliance) {
-    return Card(
-      // Keeps the tap highlight inside the rounded corners.
-      clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        leading: Icon(appliance.icon),
-        title: Text(appliance.label),
-        subtitle: Text(formatRunTime(_runMinutes[appliance]!)),
-        selected: appliance == _selected,
-        trailing: appliance == _selected
-            ? const Icon(Icons.check_outlined)
-            : null,
-        onTap: () => setState(() => _selected = appliance),
-      ),
+  Widget _buildApplianceRow(Appliance appliance) {
+    final isSelected = appliance == _selected;
+
+    return ListTile(
+      leading: Icon(appliance.icon),
+      title: Text(appliance.label),
+      subtitle: Text(formatRunTime(_runMinutes[appliance]!)),
+      selected: isSelected,
+      trailing: isSelected ? const Icon(Icons.check_outlined) : null,
+      onTap: () => setState(() => _selected = appliance),
     );
   }
 
@@ -176,69 +168,66 @@ class _HomeScreenState extends State<HomeScreen> {
     final hasCurrentPrice =
         upcoming.isNotEmpty && !upcoming.first.start.isAfter(now);
 
-    return Card(
-      child: ListTile(
-        title: const Text('Current price'),
-        trailing: Text(
-          hasCurrentPrice
-              ? '${upcoming.first.centsPerKwh.toStringAsFixed(1)} ct/kWh'
-              : 'Not available',
-          style: Theme.of(context).textTheme.titleLarge,
+    return ListTile(
+      title: const Text('Current price'),
+      trailing: Text(
+        hasCurrentPrice
+            ? '${upcoming.first.centsPerKwh.toStringAsFixed(1)} ct/kWh'
+            : 'Not available',
+        style: Theme.of(context).textTheme.titleLarge,
+      ),
+    );
+  }
+
+  Widget _buildNote() {
+    final theme = Theme.of(context);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+      child: Text(
+        'Wholesale price for Germany, without taxes and grid fees\n'
+        '${PriceApi.attribution}',
+        style: theme.textTheme.bodySmall!.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );
   }
 
-  Widget _buildRecommendation(List<PricePoint> upcoming, DateTime now) {
-    final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final (title, details) = _recommendation(upcoming, now);
-
-    return Card(
-      color: colors.primaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          children: [
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: textTheme.headlineMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              details,
-              textAlign: TextAlign.center,
-              style: textTheme.titleMedium,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// Returns the headline and the line below it.
-  (String, String) _recommendation(List<PricePoint> upcoming, DateTime now) {
+  Widget _buildResult(List<PricePoint> upcoming, DateTime now) {
     final runMinutes = _runMinutes[_selected]!;
     final best = findCheapestWindow(upcoming, runMinutes);
     if (best == null) {
-      return ('No start time found', 'There are not enough prices yet.');
+      return const ResultCard(
+        label: 'No start time yet',
+        time: '–',
+        details: 'There are not enough prices',
+      );
     }
     if (!best.start.isAfter(now)) {
-      return ('Start now', 'This is the cheapest time we know of.');
+      return const ResultCard(
+        label: 'Start',
+        time: 'Now',
+        details: 'This is the cheapest time',
+      );
     }
-
-    final title = 'Start ${formatBerlinTime(best.start, now: now)}';
 
     // With only enough prices for one run, the only window is "start now".
     final startNow = findCheapestWindow(
       upcoming.take(stepsNeeded(runMinutes)).toList(),
       runMinutes,
     );
-    if (startNow == null || startNow.start.isAfter(now)) {
-      return (title, 'The cheapest time we know of.');
-    }
-    return (title, _savingText(startNow.averagePrice, best.averagePrice));
+    final canStartNow = startNow != null && !startNow.start.isAfter(now);
+
+    return ResultCard(
+      label: isSameBerlinDay(best.start, now)
+          ? 'Start at'
+          : 'Start tomorrow at',
+      time: formatBerlinTime(best.start),
+      details: canStartNow
+          ? _savingText(startNow.averagePrice, best.averagePrice)
+          : 'This is the cheapest time',
+    );
   }
 
   String _savingText(double nowPrice, double bestPrice) {
