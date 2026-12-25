@@ -119,12 +119,12 @@ class _HomeScreenState extends State<HomeScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
+        _buildRecommendation(upcoming, now),
+        const SizedBox(height: 16),
         for (final appliance in Appliance.values)
           _buildApplianceTile(appliance),
         const SizedBox(height: 16),
         _buildCurrentPrice(upcoming, now),
-        const SizedBox(height: 8),
-        _buildRecommendation(upcoming, now),
         const SizedBox(height: 16),
         const Text(
           'Wholesale price without taxes and fees. Times are Berlin time.\n'
