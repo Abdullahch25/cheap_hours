@@ -9,10 +9,18 @@ import 'price_point.dart';
 class PriceApi {
   static const attribution = 'Data: aWATTar (EPEX Spot, hourly prices)';
 
-  static final _url = Uri.parse('https://api.awattar.de/v1/marketdata');
-
   Future<List<PricePoint>> loadPrices() async {
-    final response = await http.get(_url).timeout(const Duration(seconds: 10));
+    // Without start and end, aWATTar sends only 24 hours and can leave out
+    // the end of tomorrow. Start one hour early to include the current hour.
+    final now = DateTime.now();
+    final start = now.subtract(const Duration(hours: 1));
+    final end = now.add(const Duration(hours: 48));
+    final url = Uri.https('api.awattar.de', '/v1/marketdata', {
+      'start': '${start.millisecondsSinceEpoch}',
+      'end': '${end.millisecondsSinceEpoch}',
+    });
+
+    final response = await http.get(url).timeout(const Duration(seconds: 10));
     if (response.statusCode != 200) {
       throw Exception('The price server answered ${response.statusCode}');
     }
