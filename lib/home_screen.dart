@@ -161,7 +161,7 @@ class _HomeScreenState extends State<HomeScreen> {
       child: ListTile(
         leading: Icon(appliance.icon),
         title: Text(appliance.label),
-        subtitle: Text('${_runMinutes[appliance]} min'),
+        subtitle: Text(formatRunTime(_runMinutes[appliance]!)),
         selected: appliance == _selected,
         trailing: appliance == _selected ? const Icon(Icons.check) : null,
         onTap: () => setState(() => _selected = appliance),

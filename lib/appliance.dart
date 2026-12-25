@@ -11,3 +11,13 @@ enum Appliance {
   final IconData icon;
   final int defaultRunMinutes;
 }
+
+/// Examples: "45 min", "2 h", "1 h 30 min".
+String formatRunTime(int runMinutes) {
+  final hours = runMinutes ~/ 60;
+  final minutes = runMinutes % 60;
+
+  if (hours == 0) return '$minutes min';
+  if (minutes == 0) return '$hours h';
+  return '$hours h $minutes min';
+}

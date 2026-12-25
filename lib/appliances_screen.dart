@@ -58,7 +58,7 @@ class _AppliancesScreenState extends State<AppliancesScreen> {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: Icon(appliance.icon),
         title: Text(appliance.label),
-        subtitle: Text('$minutes min'),
+        subtitle: Text(formatRunTime(minutes)),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
